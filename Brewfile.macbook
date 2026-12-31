@@ -1,0 +1,63 @@
+# MacBook Pro only, installed after the shared Brewfile.
+tap "ilyes512/boilr"
+
+# Command line
+brew "asdf"
+brew "asimov"
+brew "clamav"
+brew "fnm"
+brew "httrack"
+brew "mas"
+brew "mint"
+brew "openjdk@17"
+brew "python@3.11"
+brew "python@3.12"
+brew "python@3.13"
+brew "qrencode"
+brew "sail"
+brew "zbar"
+cask "ilyes512/boilr/boilr", trusted: true
+
+# Apps
+cask "android-commandlinetools"
+cask "bruno"
+cask "citrix-workspace"
+cask "orbstack"
+cask "phpstorm"
+
+# Apps that may have been installed by hand: skipped when they are already there.
+def app(token, path)
+  cask token unless File.exist?(path)
+end
+app "betterzip", "/Applications/BetterZip.app"
+app "dbngin", "/Applications/DBngin.app"
+app "firefox", "/Applications/Firefox.app"
+app "google-chrome", "/Applications/Google Chrome.app"
+app "gpg-suite", "/usr/local/MacGPG2"
+app "herd", "/Applications/Herd.app"
+app "microsoft-office", "/Applications/Microsoft Word.app"
+app "microsoft-teams", "/Applications/Microsoft Teams.app"
+app "signal", "/Applications/Signal.app"
+app "tableplus", "/Applications/TablePlus.app"
+app "tailscale-app", "/Applications/Tailscale.app"
+app "tower", "/Applications/Tower.app"
+app "ankerwork", "/Applications/AnkerWork.app"
+app "displaylink", "/Applications/DisplayLink Manager.app"
+
+# App Store
+mas "1Password for Safari", id: 1569813296
+mas "Amphetamine", id: 937984704
+mas "Bear", id: 1091189122
+mas "Keynote", id: 409183694
+mas "Mattermost", id: 1614666244
+mas "Numbers", id: 409203825
+mas "Pages", id: 409201541
+mas "Slack", id: 803453959
+mas "The Unarchiver", id: 425424353
+mas "Transmit", id: 1436522307
+mas "WhatsApp", id: 310633997
+mas "Always On", id: 6759976185
+mas "LetsConnect", id: 1486810037
+mas "Photo Exifer", id: 1094567805
+mas "Record Go", id: 6474534754
+mas "Xcode", id: 497799835

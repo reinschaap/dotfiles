@@ -1,0 +1,43 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git *)",
+      "Bash(composer *)",
+      "Bash(npm *)",
+      "Bash(task *)",
+      "Bash(grep *)",
+      "Bash(find *)",
+      "Bash(ls *)",
+      "Bash(jq *)",
+      "Edit",
+      "Write",
+      "Read"
+    ]
+  },
+  "model": "sonnet",
+  "enabledPlugins": {
+    "github-releases@specs-public": true
+  },
+  "extraKnownMarketplaces": {
+    "specs-public": {
+      "source": {
+        "source": "github",
+        "repo": "specsnl/agent-skills-public"
+      }
+    }
+  },
+  "tui": "fullscreen",
+  "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
+  "autoCompactEnabled": false,
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "allow": [
+      "$defaults"
+    ]
+  }
+}

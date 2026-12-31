@@ -1,0 +1,16 @@
+# Repository files, not dotfiles.
+README.md
+Brewfile
+Brewfile.*
+
+{{ if eq .machine "macmini" -}}
+# The Mac mini keeps its own version of these.
+.claude/settings.json
+.config/gh
+.config/herdr-app/keys.json
+.config/herdr-app/settings.json
+# Tools the Mac mini doesn't have: GPG, Yarn and asdf.
+.bashrc
+.gnupg
+.tool-versions
+{{ end -}}

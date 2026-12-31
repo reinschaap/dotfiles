@@ -1,0 +1,4 @@
+# Mac mini only, installed after the shared Brewfile.
+cask "claude-code@latest"
+cask "slack"
+cask "specsnl/tap/specs-agentic-mode", trusted: true

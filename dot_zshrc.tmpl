@@ -1,0 +1,63 @@
+# Secrets for this Mac only (tokens, test logins). Not in the dotfiles repository.
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
+
+{{ if ne .machine "macmini" -}}
+export PATH="{{ .chezmoi.homeDir }}/Library/Application Support/Herd/bin/":$PATH
+{{- end }}
+
+export PATH="/opt/homebrew/bin:$PATH"
+
+export PATH="{{ .chezmoi.homeDir }}/.mint/bin:$PATH"
+export PATH="/usr/local/bin:$PATH"
+
+alias sail='sh $([ -f sail ] && echo sail || echo vendor/bin/sail)'
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+
+{{ if ne .machine "macmini" -}}
+# Herd injected PHP 8.3 configuration.
+export HERD_PHP_83_INI_SCAN_DIR="{{ .chezmoi.homeDir }}/Library/Application Support/Herd/config/php/83/"
+
+# Herd injected PHP 8.2 configuration.
+export HERD_PHP_82_INI_SCAN_DIR="{{ .chezmoi.homeDir }}/Library/Application Support/Herd/config/php/82/"
+
+# Herd injected PHP 8.1 configuration.
+export HERD_PHP_81_INI_SCAN_DIR="{{ .chezmoi.homeDir }}/Library/Application Support/Herd/config/php/81/"
+
+# Herd injected PHP 8.0 configuration.
+export HERD_PHP_80_INI_SCAN_DIR="{{ .chezmoi.homeDir }}/Library/Application Support/Herd/config/php/80/"
+
+# Herd injected PHP 7.4 configuration.
+export HERD_PHP_74_INI_SCAN_DIR="{{ .chezmoi.homeDir }}/Library/Application Support/Herd/config/php/74/"
+{{- end }}
+export PATH="/opt/homebrew/opt/curl/bin:$PATH"
+
+
+{{ if ne .machine "macmini" -}}
+# Herd injected PHP 8.4 configuration.
+export HERD_PHP_84_INI_SCAN_DIR="{{ .chezmoi.homeDir }}/Library/Application Support/Herd/config/php/84/"
+{{- end }}
+
+# pnpm
+export PNPM_HOME="{{ .chezmoi.homeDir }}/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+export GPG_TTY=$(tty)
+
+
+{{ if ne .machine "macmini" -}}
+# Herd injected PHP 8.5 configuration.
+export HERD_PHP_85_INI_SCAN_DIR="{{ .chezmoi.homeDir }}/Library/Application Support/Herd/config/php/85/"
+export PATH="/opt/homebrew/opt/php@8.2/bin:/opt/homebrew/opt/php@8.2/sbin:$PATH"
+
+alias composer82="\"{{ .chezmoi.homeDir }}/Library/Application Support/Herd/bin/php82\" \"$(which composer)\""
+{{- end }}
+
+export PATH="$HOME/.local/bin:$PATH"

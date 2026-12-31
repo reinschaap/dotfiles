@@ -1,0 +1,5 @@
+{{- $machine := promptStringOnce . "machine" "Name of this Mac, which picks Brewfile.<name> (macbook, macmini)" "macbook" -}}
+sourceDir = {{ .chezmoi.sourceDir | quote }}
+
+[data]
+    machine = {{ $machine | quote }}

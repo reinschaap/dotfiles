@@ -1,0 +1,21 @@
+{{ if eq .chezmoi.os "darwin" -}}
+{{- $machineBrewfile := joinPath .chezmoi.sourceDir (printf "Brewfile.%s" .machine) -}}
+#!/bin/sh
+# Installs what is missing from the shared Brewfile and this Mac's
+# Brewfile.<machine>, and again whenever one of them changes.
+# Brewfile hash: {{ include "Brewfile" | sha256sum }}
+{{- if stat $machineBrewfile }}
+# Brewfile.{{ .machine }} hash: {{ include $machineBrewfile | sha256sum }}
+{{- end }}
+set -eu
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# A failing entry (e.g. an App Store app while signed out) shouldn't stop
+# chezmoi apply; rerun brew bundle by hand once it's fixed.
+brew bundle --no-upgrade --file={{ joinPath .chezmoi.sourceDir "Brewfile" | quote }} ||
+    echo "warning: brew bundle reported failures, see above" >&2
+{{- if stat $machineBrewfile }}
+brew bundle --no-upgrade --file={{ $machineBrewfile | quote }} ||
+    echo "warning: brew bundle reported failures for Brewfile.{{ .machine }}, see above" >&2
+{{- end }}
+{{ end -}}
